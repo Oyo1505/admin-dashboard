@@ -1,25 +1,38 @@
 @import 'tailwindcss';
 
 @theme {
+  /* Nūberu Bāgu design system — Épuré theme */
   --color-text: #f5f5f5;
-  --color-border: #f5f5f5;
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
   --color-background: #121212;
   --color-foreground: #f5f5f5;
   --color-primary: #f5f5f5;
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary-foreground: #121212;
+  --color-border: rgb(245 245 245 / 0.1);
+  --color-input: #737373;
+  --color-ring: #f5f5f5;
+  --color-secondary: #262626;
+  --color-secondary-foreground: #f5f5f5;
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #121212;
+  --color-muted: #262626;
+  --color-muted-foreground: #a3a3a3;
+  --color-accent: #262626;
+  --color-accent-foreground: #f5f5f5;
+  --color-accent-red: #ef4444;
+  --color-popover: #1a1a1a;
+  --color-popover-foreground: #f5f5f5;
+  --color-card: #1a1a1a;
+  --color-card-foreground: #f5f5f5;
+  /* Raised surfaces replace shadcn's white islands */
+  --color-surface-raised: #1a1a1a;
+  --color-on-surface-raised: #f5f5f5;
+  --color-on-surface-raised-muted: #a3a3a3;
+  --color-surface-raised-border: rgb(245 245 245 / 0.1);
+  /* Default button hover: red fill + near-black text (5.0:1) */
+  --color-button-hover: #ef4444;
+  --color-button-hover-foreground: #121212;
+  --color-toggle-on: #ef4444;
+  --color-toggle-off: #737373;
   --container-center: true;
   --container-sm: 640px;
   --container-md: 768px;
@@ -38,13 +51,13 @@
   --border-radius-sm: calc(var(--radius) - 4px);
   --keyframes-shimmer: {
     0%: {
-      background-color: #f0f0f0;
+      background-color: #1a1a1a;
     }
     50%: {
-      background-color: #e0e0e0;
+      background-color: #262626;
     }
     100%: {
-      background-color: #f0f0f0;
+      background-color: #1a1a1a;
     }
   };
   --keyframes-accordion-down: {
@@ -73,39 +86,6 @@
   --text-shadow-accessible: 0 2px 8px rgb(0 0 0 / 80%);
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: #f5f5f5;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: #f5f5f5;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-  }
-}
 @keyframes menuFadeIn {
   from {
     opacity: 0;
@@ -144,8 +124,8 @@
   }
 }
 .toggle-switch {
-  @apply relative w-11 h-6 bg-gray-200 rounded-full peer-focus:outline-hidden peer-focus:ring-4 peer-focus:ring-blue-300;
-  @apply after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-white after:border-gray-300;
+  @apply relative w-11 h-6 bg-toggle-off rounded-full peer-focus-visible:outline-hidden peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background;
+  @apply after:content-[''] after:absolute after:top-0.5 after:start-0.5 after:bg-primary after:border-input;
   @apply after:border after:rounded-full after:h-5 after:w-5 after:transition-all;
-  @apply peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white;
+  @apply peer-checked:bg-toggle-on peer-checked:after:translate-x-full peer-checked:after:border-primary;
 }

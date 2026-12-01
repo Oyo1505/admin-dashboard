@@ -39,11 +39,13 @@ export default async function SettingsPage() {
             href="https://www.instagram.com/oyo1505"
             target="_blank"
             rel="noreferrer"
-            className="flex h-11 w-48 sm:w-32 items-center justify-start gap-4"
+            className="group flex h-11 w-48 sm:w-32 items-center justify-start gap-4 rounded-lg focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
-            <span className="w-full h-full flex items-center justify-center group rounded-lg bg-white cursor-pointer">
+            <span className="w-full h-full flex items-center justify-center gap-2 rounded-lg border border-surface-raised-border bg-surface-raised transition-colors group-hover:border-accent-red">
               <InstagramLogo />
-              <span className="text-sm text-background font-bold">Oyo1505</span>
+              <span className="text-sm text-on-surface-raised font-bold">
+                Oyo1505
+              </span>
             </span>
           </a>
           <a href="https://wa.me/+33783067240" className="h-11 w-full sm:w-48">

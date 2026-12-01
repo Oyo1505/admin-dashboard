@@ -29,16 +29,16 @@ const StatusIcon = ({ status }: { status: UploadStatus }) => {
   switch (status) {
     case 'completed':
       return (
-        <CheckCircle className="h-5 w-5 text-green-500" aria-hidden="true" />
+        <CheckCircle className="h-5 w-5 text-primary" aria-hidden="true" />
       );
     case 'failed':
       return (
-        <AlertCircle className="h-5 w-5 text-red-500" aria-hidden="true" />
+        <AlertCircle className="h-5 w-5 text-accent-red" aria-hidden="true" />
       );
     default:
       return (
         <Upload
-          className="h-5 w-5 text-blue-500 animate-pulse"
+          className="h-5 w-5 text-primary motion-safe:animate-pulse"
           aria-hidden="true"
         />
       );
@@ -90,7 +90,7 @@ export const UploadProgressToast = ({ upload }: UploadProgressToastProps) => {
 
   return (
     <div
-      className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-4 min-w-[300px] max-w-[400px]"
+      className="bg-surface-raised text-on-surface-raised rounded-lg shadow-lg border border-surface-raised-border p-4 min-w-[300px] max-w-[400px]"
       role="status"
       aria-label={`${upload.fileName}: ${getStatusText()}`}
     >
@@ -98,17 +98,15 @@ export const UploadProgressToast = ({ upload }: UploadProgressToastProps) => {
         <StatusIcon status={upload.status} />
 
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-gray-900 dark:text-white truncate">
-            {upload.fileName}
-          </p>
-          <p className="text-xs text-gray-500 dark:text-gray-400">
+          <p className="text-sm font-medium truncate">{upload.fileName}</p>
+          <p className="text-xs text-on-surface-raised-muted">
             {formatFileSize(upload.fileSize)} - {getStatusText()}
           </p>
 
           {showProgressBar && (
             <div className="mt-2">
               <div
-                className="h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden"
+                className="h-1.5 bg-muted rounded-full overflow-hidden"
                 role="progressbar"
                 aria-valuenow={upload.progress}
                 aria-valuemin={0}
@@ -116,7 +114,7 @@ export const UploadProgressToast = ({ upload }: UploadProgressToastProps) => {
                 aria-label={t('uploadProgress')}
               >
                 <div
-                  className="h-full bg-blue-500 rounded-full transition-all duration-300"
+                  className="h-full bg-accent-red rounded-full transition-all duration-300"
                   style={{ width: `${upload.progress}%` }}
                 />
               </div>
@@ -127,11 +125,11 @@ export const UploadProgressToast = ({ upload }: UploadProgressToastProps) => {
         {canDismiss && (
           <button
             onClick={handleDismiss}
-            className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+            className="text-on-surface-raised-muted transition-colors hover:text-accent-red focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
             aria-label={t('dismissUpload')}
             type="button"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>

@@ -63,7 +63,10 @@ const DirectorSectionForm = ({ director }: { director?: IDirector | null }) => {
     <div>
       <h1>{t('title')}</h1>
       {errorHandler.isError && (
-        <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+        <div
+          role="alert"
+          className="mb-4 p-3 bg-surface-raised border border-accent-red text-on-surface-raised rounded"
+        >
           {errorHandler.error}
         </div>
       )}
@@ -73,27 +76,29 @@ const DirectorSectionForm = ({ director }: { director?: IDirector | null }) => {
         )}
       >
         <div className="mb-[15px] flex flex-col items-center gap-2">
-          <label className="text-right  text-[15px]" htmlFor="director">
+          <label className="text-right text-[15px]" htmlFor="director">
             {t('director')}
           </label>
           <Input
             type="text"
             id="director"
-            className="text-black inline-flex bg-primary h-[35px] w-full flex-1 items-center justify-center rounded-[4px] px-[10px] text-[15px] leading-none shadow-[0_0_0_1px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus:shadow-[0_0_0_2px]"
+            className="h-[35px] flex-1 text-[15px] leading-none"
             {...register('director')}
           />
           {errors.director && (
-            <p className="text-red-600 text-xs">{errors?.director?.message}</p>
+            <p className="text-accent-red text-xs">
+              {errors?.director?.message}
+            </p>
           )}
         </div>
         <div className="mb-[15px]  flex flex-col items-center gap-2">
-          <label className="text-right  text-[15px]" htmlFor="imageBackdrop">
+          <label className="text-right text-[15px]" htmlFor="imageBackdrop">
             {t('image')}
           </label>
           <Input
             type="text"
             id="imageBackdrop"
-            className="text-black bg-primary inline-flex h-[35px] w-full flex-1 items-center justify-center rounded-[4px] px-[10px] text-[15px] leading-none shadow-[0_0_0_1px] focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 focus:shadow-[0_0_0_2px]"
+            className="h-[35px] flex-1 text-[15px] leading-none"
             {...register('imageBackdrop')}
           />
         </div>

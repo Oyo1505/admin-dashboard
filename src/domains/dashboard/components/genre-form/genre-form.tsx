@@ -51,7 +51,6 @@ const GenreForm = () => {
             <Input
               id="nameFR"
               data-testid="input-genre-french"
-              className="text-black"
               type="text"
               {...register('nameFR')}
             />
@@ -65,7 +64,6 @@ const GenreForm = () => {
             <Input
               id="nameEN"
               data-testid="input-genre-english"
-              className="text-black"
               type="text"
               {...register('nameEN')}
             />
@@ -79,7 +77,6 @@ const GenreForm = () => {
             <Input
               id="nameJP"
               data-testid="input-genre-japanese"
-              className="text-black"
               type="text"
               {...register('nameJP')}
             />

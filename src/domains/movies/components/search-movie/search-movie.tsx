@@ -28,7 +28,10 @@ const SearchMovie = ({ search }: { search: string }) => {
 
   return (
     <div className="relative mt-6 w-full md:w-4/6 m-auto">
-      <SearchIcon className="absolute left-2.5 top-3 h-4 w-4 text-background" />
+      <SearchIcon
+        aria-hidden="true"
+        className="absolute left-2.5 top-3 h-4 w-4 text-on-surface-raised-muted"
+      />
       <Input
         ref={inputRef}
         value={localSearch}
@@ -40,7 +43,7 @@ const SearchMovie = ({ search }: { search: string }) => {
           setFiltersData({ ...filters, q: value });
         }}
         spellCheck={false}
-        className="w-full bg-white shadow-none text-background appearance-none pl-8"
+        className="w-full shadow-none appearance-none pl-8"
         placeholder={t('placeholderSearch')}
         onKeyDown={(event) => {
           if (event.key === 'Enter') {

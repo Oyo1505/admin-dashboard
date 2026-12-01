@@ -8,22 +8,20 @@ import Link from 'next/link';
 export default function NotFound() {
   const t = useTranslations('NotFound');
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
+    <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="text-center space-y-8 p-8">
         <div className="relative">
-          <h1 className="text-9xl font-bold text-slate-200 dark:text-slate-700 select-none">
-            404
-          </h1>
+          <h1 className="text-9xl font-bold text-input select-none">404</h1>
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-4xl animate-bounce">🎬</div>
           </div>
         </div>
 
         <div className="space-y-4">
-          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-200">
+          <h2 className="text-3xl font-bold text-foreground">
             {t('pageNotFound')}
           </h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-lg text-muted-foreground max-w-md mx-auto">
             {t('description')}
           </p>
         </div>
@@ -41,26 +39,26 @@ export default function NotFound() {
           </Button>
         </div>
 
-        <div className="pt-8 border-t border-slate-200 dark:border-slate-700">
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+        <div className="pt-8 border-t border-border">
+          <p className="text-sm text-muted-foreground mb-4">
             {t('popularPage')}
           </p>
           <div className="flex flex-wrap gap-4 justify-center text-sm">
             <Link
               href={URL_HOME}
-              className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline"
+              className="text-primary underline underline-offset-4 transition-colors hover:text-accent-red"
             >
               {t('home')}
             </Link>
             <Link
               href={URL_MOVIES}
-              className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline"
+              className="text-primary underline underline-offset-4 transition-colors hover:text-accent-red"
             >
               {t('movies')}
             </Link>
             <Link
               href={URL_DASHBOARD}
-              className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline"
+              className="text-primary underline underline-offset-4 transition-colors hover:text-accent-red"
             >
               {t('dashboard')}
             </Link>

@@ -34,22 +34,11 @@ const formatFileSize = (bytes: number): string => {
  */
 const DROPZONE_ICONS = {
   dragOver: (
-    <CloudUpload
-      className="h-8 w-8 text-blue-500 animate-bounce"
-      aria-hidden="true"
-    />
+    <CloudUpload className="h-8 w-8 text-accent-red" aria-hidden="true" />
   ),
-  selected: (
-    <Film
-      className="h-8 w-8 text-green-600 dark:text-green-400"
-      aria-hidden="true"
-    />
-  ),
+  selected: <Film className="h-8 w-8 text-primary" aria-hidden="true" />,
   default: (
-    <Upload
-      className="h-8 w-8 text-gray-500 dark:text-gray-400"
-      aria-hidden="true"
-    />
+    <Upload className="h-8 w-8 text-muted-foreground" aria-hidden="true" />
   ),
 } as const;
 
@@ -168,12 +157,12 @@ const ButtonAddMovieContent = () => {
           'relative mt-4 rounded-xl border-2 border-dashed p-6 transition-all duration-300',
           'flex flex-col items-center justify-center gap-3',
           'cursor-pointer select-none',
-          'focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2',
+          'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
           isDragOver
-            ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/30 scale-[1.02]'
+            ? 'border-accent-red bg-surface-raised'
             : selectedFile
-              ? 'border-green-500 bg-green-50 dark:bg-green-950/20'
-              : 'border-gray-300 dark:border-gray-600 hover:border-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800/50',
+              ? 'border-primary bg-surface-raised'
+              : 'border-input hover:border-accent-red hover:bg-surface-raised',
           isDisabled && 'cursor-not-allowed opacity-60'
         )}
       >
@@ -204,11 +193,7 @@ const ButtonAddMovieContent = () => {
         <div
           className={cn(
             'rounded-full p-4 transition-all duration-300',
-            isDragOver
-              ? 'bg-blue-100 dark:bg-blue-900/50'
-              : selectedFile
-                ? 'bg-green-100 dark:bg-green-900/50'
-                : 'bg-gray-100 dark:bg-gray-800'
+            isDragOver ? 'bg-muted' : selectedFile ? 'bg-muted' : 'bg-muted'
           )}
         >
           {isDragOver
@@ -221,10 +206,10 @@ const ButtonAddMovieContent = () => {
         {/* Text content */}
         {selectedFile ? (
           <div className="text-center">
-            <p className="text-sm font-medium text-gray-900 dark:text-white truncate max-w-62.5">
+            <p className="text-sm font-medium text-foreground truncate max-w-62.5">
               {selectedFile.name}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {formatFileSize(selectedFile.size)}
             </p>
           </div>
@@ -233,17 +218,15 @@ const ButtonAddMovieContent = () => {
             <p
               className={cn(
                 'text-sm font-medium',
-                isDragOver
-                  ? 'text-blue-600 dark:text-blue-400'
-                  : 'text-gray-700 dark:text-gray-300'
+                isDragOver ? 'text-accent-red' : 'text-foreground'
               )}
             >
               {isDragOver ? t('dragActive') : t('dropzone')}
             </p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               {t('dropzoneHint')}
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+            <p className="text-xs text-muted-foreground mt-2">
               {t('supportedFormats')}
             </p>
           </div>
@@ -257,10 +240,10 @@ const ButtonAddMovieContent = () => {
               e.stopPropagation();
               handleClearFile();
             }}
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+            className="absolute top-2 right-2 p-1.5 rounded-full bg-muted text-foreground hover:text-accent-red transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={t('changeFile')}
           >
-            <X className="h-4 w-4 text-gray-600 dark:text-gray-300" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -296,11 +279,12 @@ const ButtonAddMovieContent = () => {
   );
 };
 
-const isUploadEnabled =
+// Read at render time (inlined at build by Next) so tests can override it.
+const isUploadEnabled = () =>
   process.env.NEXT_PUBLIC_GOOGLE_DRIVE_UPLOAD_ENABLED !== 'false';
 
 // The feature flag check lives outside the hooks component (rules of hooks)
 const ButtonAddMovie = () =>
-  isUploadEnabled ? <ButtonAddMovieContent /> : null;
+  isUploadEnabled() ? <ButtonAddMovieContent /> : null;
 
 export default ButtonAddMovie;

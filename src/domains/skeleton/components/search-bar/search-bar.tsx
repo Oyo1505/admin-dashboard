@@ -16,7 +16,7 @@ const SearchSkeleton = () => {
 
       {/* Skeleton for Input Field */}
       <Skeleton
-        className="w-full animate-shimmer bg-white shadow-none text-background appearance-none pl-8"
+        className="w-full animate-shimmer shadow-none appearance-none pl-8"
         height={40}
         style={{ borderRadius: '4px' }}
       />

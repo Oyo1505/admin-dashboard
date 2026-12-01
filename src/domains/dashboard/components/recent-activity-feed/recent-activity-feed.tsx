@@ -69,7 +69,7 @@ const RecentActivityFeed = () => {
                       key={user.id}
                       className="flex items-center gap-2 rounded-lg border p-2 text-sm"
                     >
-                      <UserPlus className="h-4 w-4 text-green-500" />
+                      <UserPlus className="h-4 w-4 text-primary" />
                       <span className="font-medium">{user.name}</span>
                       <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
                         <Clock className="h-3 w-3" />
@@ -99,7 +99,7 @@ const RecentActivityFeed = () => {
                       key={movie.id}
                       className="flex items-center gap-2 rounded-lg border p-2 text-sm"
                     >
-                      <Film className="h-4 w-4 text-blue-500" />
+                      <Film className="h-4 w-4 text-accent-red" />
                       <span className="font-medium">{movie.title}</span>
                       <span className="ml-auto flex items-center gap-1 text-xs text-muted-foreground">
                         <Clock className="h-3 w-3" />

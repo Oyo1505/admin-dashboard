@@ -83,7 +83,7 @@ const SuggestionForm = () => {
       >
         <div className="flex flex-col gap-2 w-full">
           <select
-            className="border-2 w-full border-white text-black bg-white rounded-md p-2 md:w-1/2 cursor-pointer [&>option]:bg-white [&>option]:text-black"
+            className="border w-full border-input bg-surface-raised text-on-surface-raised rounded-md p-2 md:w-1/2 cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             {...register('topic', {
               required: true,
               onChange: handleTopicChange,
@@ -98,27 +98,27 @@ const SuggestionForm = () => {
             ))}
           </select>
           {errors.topic && (
-            <p className="text-red-500">{errors.topic.message}</p>
+            <p className="text-accent-red">{errors.topic.message}</p>
           )}
         </div>
         <div className="flex flex-col gap-2">
           <Textarea
             aria-label={tA('suggestionMessage')}
             data-testid="textarea-suggestion-message"
-            className="focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-1 h-20 md:h-48 md:w-1/2"
+            className="h-20 md:h-48 md:w-1/2"
             {...register('message', {
               required: true,
             })}
             placeholder="Message"
           />
           {errors.message && (
-            <p className="text-red-500">{errors.message.message}</p>
+            <p className="text-accent-red">{errors.message.message}</p>
           )}
         </div>
         <Button
           type="submit"
           disabled={isSubmitting}
-          className="bg-white text-black rounded-md p-2 md:w-1/2"
+          className="rounded-md p-2 md:w-1/2"
         >
           Submit
         </Button>

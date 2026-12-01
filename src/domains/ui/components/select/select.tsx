@@ -20,7 +20,7 @@ const SelectInput = ({
   formDataKey,
   locale,
   onChange,
-  className = 'text-background',
+  className,
   id,
 }: SelectInputProps) => {
   const getFormValue = (
@@ -43,8 +43,8 @@ const SelectInput = ({
         ? { value: getFormValue(formData, formDataKey) ?? '' }
         : { defaultValue })}
       className={clsx(
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-        'border border-input rounded-md px-3 py-2',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'border border-input rounded-md px-3 py-2 bg-surface-raised text-on-surface-raised',
         className
       )}
     >

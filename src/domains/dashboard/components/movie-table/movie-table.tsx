@@ -20,8 +20,8 @@ import MovieTablePagination from '../movie-table_pagination/movie-table_paginati
 import MovieTableToolbar from '../movie-table_toolbar/movie-table_toolbar';
 
 const SECTION_CLASS =
-  'border bg-primary text-background shadow-xs rounded-lg w-full min-w-0 overflow-x-auto';
-const HEADER_ROW_CLASS = 'border-b border-background border-opacity-20';
+  'border border-surface-raised-border bg-surface-raised text-on-surface-raised shadow-xs rounded-lg w-full min-w-0 overflow-x-auto';
+const HEADER_ROW_CLASS = 'border-b border-border';
 
 const MovieTable = () => {
   const t = useTranslations('Dashboard');

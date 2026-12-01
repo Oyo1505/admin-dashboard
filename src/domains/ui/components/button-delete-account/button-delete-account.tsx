@@ -40,11 +40,11 @@ const ButtonDeleteAccount = ({
         </Dialog.Trigger>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-background opacity-60 data-[state=open]:animate-overlayShow" />
-          <Dialog.Content className="fixed left-1/2 top-1/2 max-h-[85vh] w-[90vw] max-w-112.5 -translate-x-1/2 -translate-y-1/2 rounded-md bg-white p-[25px] shadow-[hsl(206_22%_7%_/_35%)_0px_10px_38px_-10px,_hsl(206_22%_7%_/_20%)_0px_10px_20px_-15px] focus-visible:ring-2 focus-visible:ring-background data-[state=open]:animate-contentShow">
-            <Dialog.Title className="m-0 text-[17px] font-medium text-black">
+          <Dialog.Content className="fixed left-1/2 top-1/2 max-h-[85vh] w-[90vw] max-w-112.5 -translate-x-1/2 -translate-y-1/2 rounded-md border border-surface-raised-border bg-surface-raised text-on-surface-raised p-[25px] shadow-[0_10px_38px_-10px_rgb(0_0_0/0.6)] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:animate-contentShow">
+            <Dialog.Title className="m-0 text-[17px] font-bold">
               {t(translationText)}
             </Dialog.Title>
-            <Dialog.Description className="mb-5 mt-2.5 text-[15px] leading-normal text-black">
+            <Dialog.Description className="mb-5 mt-2.5 text-[15px] leading-normal text-on-surface-raised-muted">
               {t('areYouSure')}
             </Dialog.Description>
 
@@ -60,7 +60,7 @@ const ButtonDeleteAccount = ({
             </div>
             <Dialog.Close asChild>
               <button
-                className="absolute text-black right-2.5 top-2.5 inline-flex size-6.25 appearance-none items-center justify-center rounded-full hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-background"
+                className="absolute right-2.5 top-2.5 inline-flex size-6.25 appearance-none items-center justify-center rounded-full text-on-surface-raised transition-colors hover:text-accent-red focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                 type="button"
                 aria-label={tA('closeDialog')}
               >

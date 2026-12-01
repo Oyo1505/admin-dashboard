@@ -74,7 +74,7 @@ function MovieRow({
   };
 
   return (
-    <TableRow className="border-b border-background border-opacity-20">
+    <TableRow className="border-b border-border">
       <TableCell className="font-bold">{movieName}</TableCell>
       {movie.title && (
         <TableCell className="text-center w-32">
@@ -95,7 +95,7 @@ function MovieRow({
                   ? URL_DASHBOARD_MOVIE_EDIT(movie.id)
                   : URL_DASHBOARD_MOVIE_ADD(movie.id)
               }
-              className="font-bold bg-background px-3 py-2 rounded-md text-primary"
+              className="font-bold bg-primary text-primary-foreground px-3 py-2 rounded-md transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised"
             >
               {btnText}
             </Link>

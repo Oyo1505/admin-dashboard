@@ -22,7 +22,7 @@ const Fieldset = ({
         {label}
       </label>
       <Input
-        className="h-[35px] w-full flex-1 rounded-[4px] border border-gray-500 bg-white px-[10px] text-[15px] text-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-background focus-visible:ring-offset-1"
+        className="h-[35px] flex-1 text-[15px] leading-none"
         id={id}
         defaultValue={defaultValue}
         onChange={handleChange}
