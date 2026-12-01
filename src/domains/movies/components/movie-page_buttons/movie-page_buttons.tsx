@@ -8,7 +8,7 @@ import { URL_DASHBOARD_MOVIE_EDIT } from '@/shared/route';
 import checkPermissions from '@/shared/utils/permissions/checkPermissons';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { Activity, useTransition } from 'react';
+import { useTransition } from 'react';
 import { toast } from 'react-toastify';
 import { addOrRemoveToFavorite } from '../../actions/movie';
 
@@ -70,7 +70,7 @@ const MoviePageButtons = ({
           )}
         </Button>
       </form>
-      <Activity mode={hasPermission && movie?.id ? 'visible' : 'hidden'}>
+      {hasPermission && movie?.id ? (
         <Link
           className="inline-flex items-center gap-2 rounded-md h-10 min-w-16 px-4 py-2 bg-primary text-primary-foreground font-bold transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           href={URL_DASHBOARD_MOVIE_EDIT(movie?.id)}
@@ -78,7 +78,7 @@ const MoviePageButtons = ({
         >
           <EditMovieLogo /> {t('editMovie')}
         </Link>
-      </Activity>
+      ) : null}
     </div>
   );
 };

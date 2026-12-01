@@ -1,7 +1,6 @@
 'use client';
 import { Locale } from '@/config';
 import { DownloadLogo } from '@/domains/ui/components/icons/icons';
-import { incrementDownloadCount } from '../../actions/movie-stats.action';
 import { IGenre, IMovie } from '@/models/movie/movie';
 import countriesList from '@/shared/constants/countries';
 import { languagesList } from '@/shared/constants/lang';
@@ -10,7 +9,7 @@ import displayGenreTranslated from '@/shared/utils/string/displayGenreTranslated
 import { titleOnlocale } from '@/shared/utils/string/titleOnlocale';
 import { useLocale, useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { Activity } from 'react';
+import { incrementDownloadCount } from '../../actions/movie-stats.action';
 import useGetDetailsMovie from '../../hooks/use-get-details-movie';
 
 const MoviePageSubtitlesList = dynamic(
@@ -57,26 +56,24 @@ const MovieHeader = ({ movie }: { movie: IMovie }) => {
         <h1 className="text-3xl font-bold">
           {movie && titleOnlocale(movie, locale)}
         </h1>
-        <Activity mode={movie?.originalTitle ? 'visible' : 'hidden'}>
+        {movie?.originalTitle ? (
           <div className="mt-2 mb-2 font-normal italic">
             {t('originalTitle')}: {movie?.originalTitle}
           </div>
-        </Activity>
-        <Activity mode={movie?.director ? 'visible' : 'hidden'}>
+        ) : null}
+        {movie?.director ? (
           <div className="mt-2 mb-2  font-bold">
             {t('director')}: {movie?.director}
           </div>
-        </Activity>
+        ) : null}
       </div>
       <div className="mb-4 flex flex-col gap-2">
-        <Activity mode={movie?.year ? 'visible' : 'hidden'}>
+        {movie?.year ? (
           <div className="inline">
             {t('release')}: {movie?.year}
           </div>
-        </Activity>
-        <Activity
-          mode={genresMovie && genresMovie.length > 0 ? 'visible' : 'hidden'}
-        >
+        ) : null}
+        {genresMovie && genresMovie.length > 0 ? (
           <div className="inline">
             {t('genre')}:
             {genresMovie?.map((item) => (
@@ -85,63 +82,52 @@ const MovieHeader = ({ movie }: { movie: IMovie }) => {
               </span>
             ))}
           </div>
-        </Activity>
-        <Activity mode={movie?.country ? 'visible' : 'hidden'}>
+        ) : null}
+        {movie?.country ? (
           <div className="inline">
             {t('country')}: {findCountry?.[0]?.label?.[locale]}
           </div>
-        </Activity>
-        <Activity
-          mode={movie?.duration && movie?.duration > 0 ? 'visible' : 'hidden'}
-        >
+        ) : null}
+        {movie?.duration && movie?.duration > 0 ? (
           <span>
             {t('duration')}:{movie?.duration && minutesToHours(movie?.duration)}
           </span>
-        </Activity>
-        <Activity mode={movie?.language ? 'visible' : 'hidden'}>
+        ) : null}
+        {movie?.language ? (
           <span>
             {t('langage')}: {language?.[0]?.label?.[locale]}
           </span>
-        </Activity>
+        ) : null}
       </div>
-      <Activity
-        mode={
-          movie?.subtitles && movie?.subtitles?.length > 0
-            ? 'visible'
-            : 'hidden'
-        }
-      >
+      {movie?.subtitles && movie?.subtitles?.length > 0 ? (
         <div className="flex flex-wrap gap-2">
           {t('subtitles')}:
           {movie?.subtitles?.map((item) => (
             <span key={item}>{displaySubtitles(item)}</span>
           ))}
         </div>
-      </Activity>
-      <Activity mode={synopsis ? 'visible' : 'hidden'}>
+      ) : null}
+      {synopsis || movie?.synopsis ? (
         <div className="mt-6 font-normal">
-          {t('synopsis')} : {synopsis}
+          {t('synopsis')} : {synopsis ?? movie?.synopsis}
         </div>
-      </Activity>
-      <Activity mode={movie?.synopsis ? 'visible' : 'hidden'}>
-        <div className="mt-6 font-normal">
-          {t('synopsis')} : {movie?.synopsis}
-        </div>
-      </Activity>
-      <Activity mode={movie ? 'visible' : 'hidden'}>
-        <hr className="my-5" />
-        <a
-          href={`https://drive.usercontent.google.com/download?id=${movie?.idGoogleDive}&export=download`}
-          className="inline-flex items-center gap-2 rounded-md h-10 min-w-16 px-4 py-2 bg-primary text-primary-foreground font-bold transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          target="_blank"
-          download
-          onClick={async () => await incrementDownloadCount(movie.id)}
-        >
-          {<DownloadLogo />}
-          {t('download')}
-        </a>
-        <MoviePageSubtitlesList movie={movie} />
-      </Activity>
+      ) : null}
+      {movie ? (
+        <>
+          <hr className="my-5" />
+          <a
+            href={`https://drive.usercontent.google.com/download?id=${movie?.idGoogleDive}&export=download`}
+            className="inline-flex items-center gap-2 rounded-md h-10 min-w-16 px-4 py-2 bg-primary text-primary-foreground font-bold transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            target="_blank"
+            download
+            onClick={async () => await incrementDownloadCount(movie.id)}
+          >
+            {<DownloadLogo />}
+            {t('download')}
+          </a>
+          <MoviePageSubtitlesList movie={movie} />
+        </>
+      ) : null}
     </div>
   );
 };

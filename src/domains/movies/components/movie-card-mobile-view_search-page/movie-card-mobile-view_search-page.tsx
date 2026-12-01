@@ -7,9 +7,9 @@ import { minutesToHours } from '@/shared/utils/number/minutesToHours';
 import isFavorite from '@/shared/utils/string/isUserFavoriteMovie';
 import { titleOnlocale } from '@/shared/utils/string/titleOnlocale';
 import { useLocale } from 'next-intl';
+import imageDefault from '@/assets/image/default-placeholder.png';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Activity } from 'react';
 
 interface IMovieCardSearchPage {
   movie: IMovie;
@@ -29,20 +29,18 @@ const MovieCardSearchPageMobileView = ({
       href={`${URL_MOVIE_ID(movie?.id)}`}
       key={movie?.id}
     >
-      <Activity
-        mode={isFavorite({ id: movie?.id, user }) ? 'visible' : 'hidden'}
-      >
+      {isFavorite({ id: movie?.id, user }) ? (
         <div className="absolute z-1 top-1 right-1">
           <Favorite fill />
         </div>
-      </Activity>
+      ) : null}
 
       <div className="min-w-24 h-full rounded-lg relative overflow-hidden">
         <Image
           priority={priority}
           loading={priority ? undefined : 'lazy'}
           className="w-full h-full rounded-lg transform transition-transform object-cover duration-300 group-hover:scale-110"
-          src={movie?.image ? movie?.image : 'imageDefault'}
+          src={movie?.image ? movie?.image : imageDefault}
           width={300}
           height={200}
           sizes="(max-width: 640px) 96px, (max-width: 768px) 96px, 96px"
