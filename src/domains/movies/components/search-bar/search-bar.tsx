@@ -16,7 +16,7 @@ const SearchBar = (props: { value?: string }) => {
         {t('searchLabel')}
       </label>
       <SearchIcon
-        className="absolute left-2.5 top-3 h-4 w-4 text-gray-500"
+        className="absolute left-2.5 top-3 h-4 w-4 text-on-surface-raised-muted"
         aria-hidden="true"
       />
       <Input
@@ -27,7 +27,7 @@ const SearchBar = (props: { value?: string }) => {
           // setValue(e.currentTarget.value);
         }}
         spellCheck={false}
-        className="w-full bg-white shadow-none appearance-none pl-8"
+        className="w-full shadow-none appearance-none pl-8"
         placeholder="Search users..."
         aria-label="Rechercher des utilisateurs"
       />

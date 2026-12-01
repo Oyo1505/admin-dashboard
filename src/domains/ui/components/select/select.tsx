@@ -19,7 +19,7 @@ const SelectInput = ({
   formDataKey,
   locale,
   onChange,
-  className = 'text-background',
+  className,
 }: SelectInputProps) => {
   const getFormValue = (
     data: typeof formData,
@@ -37,8 +37,8 @@ const SelectInput = ({
       onChange={onChange}
       defaultValue={defaultValue || getFormValue(formData, formDataKey)}
       className={clsx(
-        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-        'border border-input rounded-md px-3 py-2',
+        'focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'border border-input rounded-md px-3 py-2 bg-surface-raised text-on-surface-raised',
         className
       )}
       aria-label={formDataKey}

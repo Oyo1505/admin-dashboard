@@ -60,11 +60,11 @@ const FormMovie = ({
   };
 
   return (
-    <div className="bg-white">
-      <div className=" text-background p-3 ">
+    <div className="bg-surface-raised text-on-surface-raised rounded-lg border border-surface-raised-border">
+      <div className="p-3">
         <Title
           type="h1"
-          textColor="text-background text-lg mb-3"
+          textColor="text-on-surface-raised text-lg mb-3"
           translationTheme="AddMovie"
           translationText="title"
         />

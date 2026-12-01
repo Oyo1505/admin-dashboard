@@ -72,7 +72,7 @@ const MoviePageButtons = ({
       </form>
       <Activity mode={hasPermission && movie?.id ? 'visible' : 'hidden'}>
         <Link
-          className="inline-flex gap-2 rounded-md  p-3 h-10 min-w-16 px-4 py-2 bg-primary text-background  font-bold hover:bg-primary"
+          className="inline-flex items-center gap-2 rounded-md h-10 min-w-16 px-4 py-2 bg-primary text-primary-foreground font-bold transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           href={URL_DASHBOARD_MOVIE_EDIT(movie?.id)}
           prefetch
         >

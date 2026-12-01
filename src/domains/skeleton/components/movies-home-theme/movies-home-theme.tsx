@@ -4,7 +4,7 @@ import SkeletonBox from '../box/box';
 
 const MoviesHomeThemeSkeleton = () => {
   return (
-    <div className="w-full aspect-[0/0.4] md:aspect-[1/0.4] relative bg-gray-200 animate-pulse">
+    <div className="w-full aspect-[0/0.4] md:aspect-[1/0.4] relative bg-muted animate-pulse">
       <div className="absolute w-full h-full bg-slate-950 opacity-50 top-0 left-0 z-0"></div>
       <Container className="h-full pt-6 pb-6 flex relative flex-col justify-start items-start">
         {/* Skeleton for the Title */}
@@ -15,7 +15,7 @@ const MoviesHomeThemeSkeleton = () => {
           {[...Array(4)].map((_, index) => (
             <SkeletonBox
               key={index}
-              className="w-28 h-40 animate-shimmer bg-gray-200 md:w-40 md:h-56"
+              className="w-28 h-40 animate-shimmer bg-muted md:w-40 md:h-56"
             />
           ))}
         </div>
@@ -26,7 +26,7 @@ const MoviesHomeThemeSkeleton = () => {
             {[...Array(3)].map((_, index) => (
               <SkeletonBox
                 key={index}
-                className="w-28 h-40 animate-shimmer bg-gray-200"
+                className="w-28 h-40 animate-shimmer bg-muted"
               />
             ))}
           </div>

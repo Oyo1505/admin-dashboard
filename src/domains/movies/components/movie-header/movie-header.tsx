@@ -132,7 +132,7 @@ const MovieHeader = ({ movie }: { movie: IMovie }) => {
         <hr className="my-5" />
         <a
           href={`https://drive.usercontent.google.com/download?id=${movie?.idGoogleDive}&export=download`}
-          className="inline-flex gap-2 rounded-md p-3 h-10 min-w-16 px-4 py-2 bg-primary text-background font-bold hover:bg-primary hover:text-green-700"
+          className="inline-flex items-center gap-2 rounded-md h-10 min-w-16 px-4 py-2 bg-primary text-primary-foreground font-bold transition-colors hover:bg-button-hover hover:text-button-hover-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           target="_blank"
           download
           onClick={async () => await incrementDownloadCount(movie.id)}

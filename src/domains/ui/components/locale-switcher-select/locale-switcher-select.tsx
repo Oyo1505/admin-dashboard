@@ -41,7 +41,7 @@ export default function LocaleSwitcherSelect({
         <Select.Trigger
           aria-label={label}
           className={clsx(
-            'rounded-sm p-2 w-16 transition-colors text-primary  hover:text-background hover:cursor-pointer',
+            'rounded-sm p-2 w-16 transition-colors text-primary hover:text-accent-red hover:cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
             isPending && 'pointer-events-none '
           )}
         >
@@ -53,17 +53,17 @@ export default function LocaleSwitcherSelect({
         <Select.Portal>
           <Select.Content
             align="end"
-            className="min-w-[8rem] overflow-hidden rounded-sm mt-2 bg-white py-1 shadow-md z-50 lg:z-0"
+            className="min-w-[8rem] overflow-hidden rounded-sm mt-2 border border-surface-raised-border bg-surface-raised py-1 shadow-md z-50 lg:z-0"
             position="popper"
           >
             <Select.Viewport>
               {items.map((item) => (
                 <Select.Item
                   key={item.value}
-                  className="flex cursor-default items-center px-3 py-2 text-base data-highlighted:bg-slate-100"
+                  className="flex cursor-default items-center px-3 py-2 text-base text-on-surface-raised data-highlighted:bg-muted data-highlighted:text-accent-red data-[state=checked]:text-accent-red"
                   value={item.value}
                 >
-                  <span className="text-slate-900">{item.label}</span>
+                  <span>{item.label}</span>
                 </Select.Item>
               ))}
             </Select.Viewport>

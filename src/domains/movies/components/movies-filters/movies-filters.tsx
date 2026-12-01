@@ -205,12 +205,12 @@ const MovieFilters = ({
       </div>
       <div className="flex w-full gap-1 box-border">
         <ButtonSearch
-          className="w-full hover:cursor-pointer md:w-full lg:max-w-56 transition-all duration-300 bg-white text-background border-white border-1"
+          className="w-full hover:cursor-pointer md:w-full lg:max-w-56"
           btnText={t('btnSearch')}
           onClick={onClick}
         />
         <ButtonSearch
-          className="w-full hover:cursor-pointer md:w-full lg:max-w-56 transition-all duration-300 bg-background text-white border-white border-1"
+          className="w-full hover:cursor-pointer md:w-full lg:max-w-56 bg-background text-foreground border border-input hover:bg-background hover:text-accent-red"
           btnText={t('btnClearSearch')}
           onClick={() => {
             setIsClearing(true);

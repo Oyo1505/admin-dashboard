@@ -53,8 +53,10 @@ const MovieCardSearchPageMobileView = ({
         <h3 className="font-semibold text-white line-clamp-1">
           {titleOnlocale(movie, locale)}
         </h3>
-        <p className="text-sm text-gray-400 line-clamp-2">{movie?.synopsis}</p>
-        <p className="text-sm text-gray-400 mt-auto">
+        <p className="text-sm text-muted-foreground line-clamp-2">
+          {movie?.synopsis}
+        </p>
+        <p className="text-sm text-muted-foreground mt-auto">
           {`${movie?.year}`}
           {movie?.duration && ` • ${minutesToHours(movie?.duration)}`}
         </p>

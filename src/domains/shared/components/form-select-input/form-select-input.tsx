@@ -29,7 +29,7 @@ const FromSelectInput = ({
   return (
     <div className="mb-[15px] flex flex-col items-center gap-5">
       <LabelForm
-        className="text-violet11  text-right text-[15px]"
+        className="text-right text-[15px]"
         titleLabel={titleLabel}
         htmlFor={htmlFor}
       />

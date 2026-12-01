@@ -41,7 +41,7 @@ const FormAddEmailAuthrizedEmail = ({
           placeholder="Email"
           type="email"
           autoComplete="email"
-          className="w-full mb-4 text-background bg-primary"
+          className="w-full mb-4"
           {...register('email', {
             required: true,
           })}

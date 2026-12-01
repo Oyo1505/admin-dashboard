@@ -36,10 +36,10 @@ const MovieTable = () => {
               : 'hidden'
           }
         >
-          <form className="border bg-primary text-background shadow-xs rounded-lg">
+          <form className="border border-surface-raised-border bg-surface-raised text-on-surface-raised shadow-xs rounded-lg">
             <Table>
               <TableHeader>
-                <TableRow className="border-b border-background border-opacity-20">
+                <TableRow className="border-b border-border">
                   <TableHead className="max-w-37.5 font-bold">
                     {t('movieNotAdded')}
                   </TableHead>
@@ -66,10 +66,10 @@ const MovieTable = () => {
               : 'hidden'
           }
         >
-          <form className="border bg-primary text-background shadow-xs rounded-lg  mt-4 w-full min-w-0 overflow-x-auto">
+          <form className="border border-surface-raised-border bg-surface-raised text-on-surface-raised shadow-xs rounded-lg  mt-4 w-full min-w-0 overflow-x-auto">
             <Table>
               <TableHeader>
-                <TableRow className="border-b border-background border-opacity-20">
+                <TableRow className="border-b border-border">
                   <TableHead className="font-bold">{t('movieAdded')}</TableHead>
                   <TableHead className="font-bold w-32 text-center">
                     {t('togglePublished')}

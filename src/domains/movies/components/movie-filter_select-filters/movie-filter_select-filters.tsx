@@ -24,7 +24,7 @@ const SelectFilters = ({
         aria-label={titleLabel}
         onChange={onChange}
         value={selectValue}
-        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5"
+        className="bg-surface-raised border border-input text-on-surface-raised text-sm rounded-lg block w-full p-2.5 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         {displayedOptionValues}
       </select>

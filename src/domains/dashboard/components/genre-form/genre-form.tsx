@@ -50,7 +50,6 @@ const GenreForm = () => {
             />
             <Input
               aria-label="input-genre-french"
-              className="text-black"
               type="text"
               {...register('nameFR')}
             />
@@ -63,7 +62,6 @@ const GenreForm = () => {
             />
             <Input
               aria-label="input-genre-english"
-              className="text-black"
               type="text"
               {...register('nameEN')}
             />
@@ -76,7 +74,6 @@ const GenreForm = () => {
             />
             <Input
               aria-label="input-genre-japanese"
-              className="text-black"
               type="text"
               {...register('nameJP')}
             />
